@@ -276,9 +276,12 @@ function Dashboard({ onLogout, onSaveProject }: DashboardProps) {
 
       <div style={{ marginTop: "18px" }}>
         <div
+          className="dashboard-project-progress-label"
           style={{
             display: "flex",
             justifyContent: "space-between",
+            alignItems: "center",
+            gap: "12px",
             fontSize: "12px",
             color: "#777",
             marginBottom: "7px",
