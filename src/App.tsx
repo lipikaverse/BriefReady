@@ -75,6 +75,7 @@ function App() {
 
   const [showDashboard, setShowDashboard] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Restore the login session when the page is refreshed.
   useEffect(() => {
@@ -208,13 +209,50 @@ function App() {
             </span>
           </a>
 
-          <nav className="nav-links" aria-label="Main navigation">
-            <a href="#home">Home</a>
-            <a href="#features">Features</a>
-            <a href="#how-it-works">How it works</a>
-            <a href="#team">Our team</a>
-            <a href="#faq">FAQs</a>
+          <nav
+            className={`nav-links ${mobileMenuOpen ? "is-open" : ""}`}
+            id="mobile-navigation" aria-label="Main navigation"
+          >
+            <a href="#home" onClick={() => setMobileMenuOpen(false)}>Home</a>
+            <a href="#features" onClick={() => setMobileMenuOpen(false)}>Features</a>
+            <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)}>How it works</a>
+            <a href="#team" onClick={() => setMobileMenuOpen(false)}>Our team</a>
+            <a href="#faq" onClick={() => setMobileMenuOpen(false)}>FAQs</a>
+
+            <div className="mobile-nav-actions">
+              <button
+                className="mobile-nav-login"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setAuthPage("login");
+                }}
+              >
+                Developer Login
+              </button>
+              <button
+                className="mobile-nav-cta"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  scrollTo("try-brief");
+                }}
+              >
+                Try BriefReady <span>↗</span>
+              </button>
+            </div>
           </nav>
+
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
 
           <button
             className="nav-auth-button"
