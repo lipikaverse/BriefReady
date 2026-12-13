@@ -388,6 +388,7 @@ function Dashboard({ onLogout, onSaveProject }: DashboardProps) {
 
     return (
       <div
+        className="dashboard-project-details"
         style={{
           maxWidth: "1000px",
           margin: "0 auto",
@@ -953,14 +954,7 @@ function Dashboard({ onLogout, onSaveProject }: DashboardProps) {
                     </button>
                   </div>
 
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns:
-                        "repeat(auto-fit, minmax(260px, 1fr))",
-                      gap: "18px",
-                    }}
-                  >
+                  <div className="dashboard-project-grid">
                     {allProjects.map(renderProject)}
                   </div>
                 </>
