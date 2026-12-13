@@ -149,3 +149,82 @@ export async function analyzeDemoRequest(
     }
   );
 }
+
+export type ProjectStatusApi =
+  | "draft"
+  | "in_progress"
+  | "pending_client_review"
+  | "changes_requested"
+  | "completed";
+
+export type ProjectRecord = {
+  id: string;
+  project_title: string;
+  client_name: string;
+  original_request: string;
+  project_overview: string;
+  confirmed: AnalysisResult["confirmed"];
+  unclear: AnalysisResult["unclear"];
+  missing: AnalysisResult["missing"];
+  deliverables: string[];
+  clarification_questions: AnalysisResult["clarification_questions"];
+  status: ProjectStatusApi;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ClientReviewRecord = {
+  id: string;
+  project_id: string;
+  project_title: string;
+  client_name: string;
+  status: string;
+  answers: { question: string; answer: string }[];
+  corrections: {
+    requirement: string;
+    corrected_requirement: string;
+    reason?: string;
+  }[];
+  comments?: string;
+  created_at: string;
+  expires_at: string;
+  submitted_at?: string;
+};
+
+import type { AnalysisResult } from "./AnalysisResults";
+
+export function getProjects(): Promise<ProjectRecord[]> {
+  return apiRequest<ProjectRecord[]>("/api/projects", { method: "GET" }, true);
+}
+
+export function createProjectAnalysis(data: {
+  project_title: string;
+  client_name: string;
+  original_request: string;
+}): Promise<ProjectRecord> {
+  return apiRequest<ProjectRecord>(
+    "/api/projects/analyze",
+    { method: "POST", body: JSON.stringify(data) },
+    true
+  );
+}
+
+export function updateProjectStatus(
+  projectId: string,
+  status: ProjectStatusApi
+): Promise<ProjectRecord> {
+  return apiRequest<ProjectRecord>(
+    `/api/projects/${encodeURIComponent(projectId)}/status`,
+    { method: "PATCH", body: JSON.stringify({ status }) },
+    true
+  );
+}
+
+export function getClientReviews(): Promise<ClientReviewRecord[]> {
+  return apiRequest<ClientReviewRecord[]>(
+    "/api/client-reviews",
+    { method: "GET" },
+    true
+  );
+}
+
